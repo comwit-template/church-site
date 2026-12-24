@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <HeroSection church={info} />
-      <TimesSection services={info.services} />
+      <TimesSection services={info.services} notice={home.news[0]?.pinned ? home.news[0] : null} />
       <SermonSection sermons={home.sermons} />
       <VisitSection image={info.visit.image} />
       <NewsSection bulletin={home.bulletin} news={home.news} />

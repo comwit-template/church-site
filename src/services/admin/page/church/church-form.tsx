@@ -91,6 +91,7 @@ export function ChurchForm({ initial, saving, onSave }: { initial: Church; savin
 
       <AdminSection title="예배 순서">
         <ImageField label="예배 사진" image={church.worship.image} onChange={(image) => image && set('worship', { image })} />
+        <TextInput label="실시간 예배 주소" value={church.worship.liveUrl} placeholder="https://" helperText="유튜브 채널이나 실시간 영상 주소를 넣으면 예배 안내에 버튼이 생겨요." onChange={(liveUrl) => set('worship', { liveUrl })} />
         <RowsEditor rows={church.worship.order} noun="순서" blank={() => ({ name: '', note: '' })} onChange={(order) => set('worship', { order })}>
           {(step, change) => (
             <>
@@ -103,6 +104,14 @@ export function ChurchForm({ initial, saving, onSave }: { initial: Church; savin
 
       <AdminSection title="처음 오신 분">
         <ImageField label="사진" image={church.visit.image} onChange={(image) => image && set('visit', { image })} />
+        <RowsEditor rows={church.visit.firstDay} noun="처음 오시는 날 안내" blank={() => ({ title: '', text: '' })} onChange={(firstDay) => set('visit', { firstDay })}>
+          {(row, change) => (
+            <>
+              <TextInput label="제목" value={row.title} onChange={(title) => change({ title })} />
+              <TextInput label="내용" value={row.text} onChange={(text) => change({ text })} />
+            </>
+          )}
+        </RowsEditor>
         <RowsEditor rows={church.visit.guides} noun="질문" blank={() => ({ title: '', text: '' })} onChange={(guides) => set('visit', { guides })}>
           {(guide, change) => (
             <>
@@ -153,7 +162,7 @@ export function ChurchForm({ initial, saving, onSave }: { initial: Church; savin
           <TextInput label="은행" value={church.offering.bank} onChange={(bank) => set('offering', { bank })} />
           <TextInput label="계좌번호" value={church.offering.account} onChange={(account) => set('offering', { account })} />
           <TextInput label="예금주" value={church.offering.holder} onChange={(holder) => set('offering', { holder })} />
-          <TextInput label="헌금 안내" value={church.offering.note} onChange={(note) => set('offering', { note })} />
+          <TextInput label="헌금 안내" multiline value={church.offering.note} onChange={(note) => set('offering', { note })} />
           <TextInput label="전화" value={church.contact.phone} onChange={(phone) => set('contact', { phone })} />
           <TextInput label="전화 받는 시간" value={church.contact.hours} onChange={(hours) => set('contact', { hours })} />
           <TextInput label="이메일" value={church.contact.email} onChange={(email) => set('contact', { email })} />

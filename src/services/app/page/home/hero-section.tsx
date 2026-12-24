@@ -10,7 +10,7 @@ export function HeroSection({ church }: { church: Church }) {
   const { title, image, mobileImage } = church.welcome
   return (
     // 헤더 높이만큼 끌어올려 하늘이 화면 맨 위부터 이어지게 한다.
-    <section className="relative -mt-[4.5rem] h-[40rem] overflow-hidden sm:-mt-20 md:h-[clamp(34rem,72svh,52rem)]">
+    <section className="relative -mt-[4.5rem] h-[33rem] overflow-hidden sm:-mt-20 md:h-[clamp(34rem,72svh,52rem)]">
       <picture>
         <source media="(max-width: 767px)" srcSet={mobileImage.url} />
         <img
@@ -19,7 +19,7 @@ export function HeroSection({ church }: { church: Church }) {
           width={image.width}
           height={image.height}
           fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-[50%_100%] md:object-[50%_14%]"
+          className="absolute inset-0 size-full object-cover object-[50%_0%] md:object-[50%_14%]"
         />
       </picture>
       {/* 어떤 사진을 넣어도 문구가 읽히도록 하늘 쪽만 바탕색으로 밝힌다. */}
@@ -32,7 +32,8 @@ export function HeroSection({ church }: { church: Church }) {
           <Button asChild className={cn(bigButton, 'px-6 sm:px-7')}>
             <Link href="/welcome">처음 오셨나요?</Link>
           </Button>
-          <Button asChild variant="outline" className={cn(bigButton, 'bg-card/90 px-6 sm:px-7')}>
+          {/* 휴대폰에서는 아래 바로가기 줄에 있다. */}
+          <Button asChild variant="outline" className={cn(bigButton, 'hidden bg-card/90 px-7 md:inline-flex')}>
             <Link href="/location">오시는 길</Link>
           </Button>
         </div>

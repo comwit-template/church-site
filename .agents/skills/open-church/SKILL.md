@@ -51,7 +51,8 @@ Run only the missing steps. Never print environment values.
    removes both lines on success. Never invent or show them.
    See `src/services/admin/.ai.md`.
 7. **Church details.** Ask for the name, address, phone, service times, pastor's name and
-   greeting, and offering account. Save the answers in 관리자 → 교회 정보, and change the
+   greeting, offering account, YouTube channel for the live service, and what a first-time
+   visitor should know (which service, when to arrive, where to enter). Save the answers in 관리자 → 교회 정보, and change the
    name and description in `src/lib/seo/site-config.ts` and the picture in
    `public/og.png`. Until they are given, keep the placeholders and say so.
 8. **Check, then publish.** Locally compare the home, a sermon, the bulletin page and the

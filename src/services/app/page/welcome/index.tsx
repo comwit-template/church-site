@@ -14,9 +14,20 @@ export default function Welcome() {
   return (
     <>
       <PageTitle title="처음 오신 분" />
-      <div className={container}>
-        <Photo image={info.visit.image} alt="교회 문 앞에서 반갑게 맞는 사람들" eager sizes="(max-width: 1200px) 100vw, 1140px" className="aspect-[3/2] w-full rounded-card sm:aspect-[2/1]" />
-      </div>
+      <section className={cn(container, 'grid items-center gap-9 lg:grid-cols-[1.25fr_1fr] lg:gap-16')}>
+        <Photo image={info.visit.image} alt="교회 문 앞에서 반갑게 맞는 사람들" eager sizes="(max-width: 1024px) 100vw, 620px" className="aspect-[3/2] w-full rounded-card" />
+        <div>
+          <h2 className={sectionTitle}>처음 오시는 날</h2>
+          <dl className="mt-5 divide-y divide-border border-y border-border">
+            {info.visit.firstDay.map((row) => (
+              <div key={row.title} className="py-4">
+                <dt className="text-label font-semibold text-primary">{row.title}</dt>
+                <dd className="mt-0.5 text-title-lg text-pretty">{row.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className={cn(container, 'grid gap-14 py-16 sm:py-24 lg:grid-cols-2 lg:gap-24')}>
         <div>

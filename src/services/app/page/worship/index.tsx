@@ -1,6 +1,7 @@
 'use client'
 
-import { CopyIcon } from '@comwit/ui/icons'
+import Link from 'next/link'
+import { CopyIcon, PlayIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { toast } from '@/lib/components/ui/toast'
 import { sampleSite } from '@/lib/site-mode'
@@ -28,6 +29,18 @@ export default function Worship() {
       <PageTitle title="예배 안내" />
       <div className={container}>
         <ServiceTimes services={info.services} />
+        {worship.liveUrl ? (
+          <Button asChild className={cn(bigButton, 'mt-8')}>
+            <Link href={worship.liveUrl} prefetch={false} target="_blank">
+              <PlayIcon className="size-5" />
+              실시간 예배 보기
+            </Link>
+          </Button>
+        ) : sampleSite ? (
+          <p className="mt-8 rounded-control bg-primary-surface px-5 py-4 text-body text-primary-ink">
+            유튜브 채널 주소를 넣으면 여기에 ‘실시간 예배 보기’ 버튼이 생겨요.
+          </p>
+        ) : null}
       </div>
       <div className={cn(container, 'pt-16 sm:pt-24')}>
         <Photo image={worship.image} alt="함께 찬송을 부르는 예배 모습" sizes="(max-width: 1200px) 100vw, 1140px" className="aspect-[3/2] w-full rounded-card sm:aspect-[2/1]" />
@@ -50,7 +63,7 @@ export default function Worship() {
             <CopyIcon className="size-5" />
             계좌번호 복사
           </Button>
-          {offering.note ? <p className="mt-5 text-body text-pretty text-soft-foreground">{offering.note}</p> : null}
+          {offering.note ? <p className="mt-5 text-body leading-relaxed text-pretty whitespace-pre-line text-soft-foreground">{offering.note}</p> : null}
           {sampleSite ? <p className="mt-2 text-label text-muted-foreground">견본 계좌예요. 실제로 보내지 마세요.</p> : null}
         </div>
       </section>

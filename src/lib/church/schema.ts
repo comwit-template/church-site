@@ -79,11 +79,15 @@ export const churchSchema = z.object({
     .max(20),
   worship: z.object({
     image: imageSchema,
+    /** 실시간 예배를 보는 유튜브 주소. 비우면 버튼이 보이지 않는다. */
+    liveUrl: link,
     /** 예배 순서. 왼쪽 이름과 오른쪽 맡은 사람. */
     order: z.array(z.object({ name: text(30, "순서"), note: optional(30) })).max(20),
   }),
   visit: z.object({
     image: imageSchema,
+    /** 처음 오는 날 먼저 알아야 할 것. 몇 시까지, 어디로, 끝나면 무엇을. */
+    firstDay: z.array(z.object({ title: text(20, "제목"), text: text(60, "내용") })).max(6),
     guides: z.array(z.object({ title: text(40, "제목"), text: text(200, "내용") })).max(12),
   }),
   departments: z

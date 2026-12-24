@@ -3,6 +3,7 @@
 import { useChurch } from '@/services/app/state/church'
 import { Footer } from './footer'
 import { Header } from './header'
+import { QuickBar } from './quick-bar'
 
 export function AppContent({ children }: { children: React.ReactNode }) {
   const church = useChurch((state) => ({ info: state.info.suspend() }))
@@ -15,6 +16,7 @@ export function AppContent({ children }: { children: React.ReactNode }) {
       <Header church={church.info.data} />
       <main id="main" className="flex-1">{children}</main>
       <Footer church={church.info.data} />
+      <QuickBar />
     </div>
   )
 }
