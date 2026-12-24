@@ -14,8 +14,9 @@ const asset = (name: string, width: number, height: number): ImageAsset => ({
 const wide = (name: string) => asset(name, 1536, 1024);
 const tall = (name: string) => asset(name, 1024, 1536);
 
+const NAME = "한빛언덕교회";
 export const church: Church = {
-  name: "한빛언덕교회",
+  name: NAME,
   welcome: {
     title: "언덕 위 작은 교회에\n잘 오셨어요",
     image: wide("hill-morning"),
@@ -88,7 +89,7 @@ export const church: Church = {
   offering: {
     bank: "○○은행",
     account: "000-0000-000000",
-    holder: "한빛언덕교회",
+    holder: NAME,
     note: "보내는 분 이름 뒤에 헌금 종류를 적어 주세요. 예: 홍길동감사\n기부금영수증은 교회 사무실로 말씀해 주세요.",
   },
   contact: {
@@ -122,7 +123,7 @@ const bulletin = (month: number, day: number, title: string): Item<BulletinInput
     title,
     issuedOn: `2026-${date.slice(0, 2)}-${date.slice(2)}`,
     pages: [asset(`bulletin-${date}-1`, 1131, 1600), asset(`bulletin-${date}-2`, 1131, 1600)],
-    file: { url: `/church/bulletin-${date}.pdf`, name: `한빛언덕교회 주보 2026-${date.slice(0, 2)}-${date.slice(2)}.pdf` },
+    file: { url: `/church/bulletin-${date}.pdf`, name: `${NAME} 주보 2026-${date.slice(0, 2)}-${date.slice(2)}.pdf` },
   };
 };
 export const bulletins: Item<BulletinInput>[] = [

@@ -26,16 +26,29 @@ You help non-developer users build a Comwit project through voice/chat.
   and publish once more if share images point to `localhost`.
 - **Tell a new owner where they are.** When a conversation starts without a clear task, or
   after the first request is done, say once in two short sentences that the site is
-  running on samples with no database or photo storage yet, and give this message to copy:
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
 
-  > 지금은 견본으로 열려 있는 교회 홈페이지야. 데이터베이스와 사진 저장소를 연결하고,
-  > 견본 설교와 주보, 소식, 사진첩, 예배 시간과 교회 안내를 관리자로 그대로 옮겨 줘.
-  > 관리자 계정과 우리 교회 정보는 나한테 물어보고, 다 되면 실제 사이트로 바꿔서 배포해 줘.
+  > 이 사이트를 우리 교회에 맞게 바꿔 줘.
+  >
+  > 교회 이름:
+  > 담임목사와 교회 소개:
+  > 전화번호와 이메일:
+  > 주소와 주차 안내:
+  > 예배 이름과 시간:
+  > 처음 오시는 분께 알릴 것:
+  > 유튜브 채널과 헌금 계좌:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 설교와 소식을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 새가족 등록과 기도 요청을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to edit the site in the
-  admin or receive newcomer and prayer requests all mean the whole `open-church` skill:
-  connect both, copy this sample with `pnpm seed:church`, prepare the admin, switch and publish.
+- That message, filled in or not, means the whole `open-church` skill: check what was given,
+  ask for the blanks once, fit the site, connect both resources, copy it with
+  `pnpm seed:church`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to edit the site in the admin or receive newcomer and prayer
+  requests
+  mean the same skill from its connect step, with the sample as it is.
 - Newcomer and prayer requests are sensitive personal data. Only admin APIs behind
   `requireAdmin()` read them, deletion removes the row, and new fields need a reason and a
   matching consent text.

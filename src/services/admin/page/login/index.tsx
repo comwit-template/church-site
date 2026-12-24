@@ -2,11 +2,13 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { CheckIcon, CopyIcon } from '@comwit/ui/icons'
 import { BrandMark } from '@/lib/components/brand-mark'
 import { Alert } from '@/lib/components/ui/alert'
 import { Button } from '@/lib/components/ui/button'
 import { Input } from '@/lib/components/ui/input'
 import { TextField } from '@/lib/components/ui/text-field'
+import { SETUP_PROMPT } from '@/lib/setup-prompt'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { adminCard } from '@/services/admin/_components'
@@ -18,7 +20,7 @@ export default function AdminLogin() {
     <main className="flex min-h-dvh items-center justify-center bg-secondary px-6 py-12">
       <div className={cn(adminCard, 'w-full max-w-md p-8')}>
         <BrandMark size={44} className="mx-auto text-primary" />
-        <h1 className="mt-4 text-center text-display-sm">관리자 로그인</h1>
+        <h1 className="mt-4 text-center text-display-sm">{sampleSite ? '관리자는 연결한 뒤에 열려요' : '관리자 로그인'}</h1>
         {sampleSite ? <SampleNotice /> : <LoginForm />}
       </div>
     </main>
@@ -26,15 +28,25 @@ export default function AdminLogin() {
 }
 
 function SampleNotice() {
+  const [copied, setCopied] = useState(false)
   return (
-    <>
-      <p className="mt-6 text-body text-pretty text-soft-foreground">
-        지금은 견본 사이트라 관리자가 열리지 않아요. AI 채팅에 “DB 연동해줘”라고 말하면 견본이 관리자로 옮겨지고 여기서 로그인할 수 있어요.
+    <div className="mt-6 space-y-5">
+      <p className="text-body leading-relaxed text-pretty text-soft-foreground">
+        지금은 견본이라 관리자가 열리지 않아요. 아래 글의 빈칸을 채워 AI 채팅에 보내면 우리 교회에 맞게 바꾸고 관리자를 열어 줘요. 모르는 칸은 비워 두세요.
       </p>
-      <Button asChild className="mt-6 h-12 w-full">
+      <p className="rounded-xl bg-secondary p-5 text-body leading-relaxed whitespace-pre-line">{SETUP_PROMPT}</p>
+      <Button
+        type="button"
+        className="h-12 w-full text-body"
+        onClick={() => navigator.clipboard.writeText(SETUP_PROMPT).then(() => setCopied(true), () => setCopied(false))}
+      >
+        {copied ? <CheckIcon /> : <CopyIcon />}
+        {copied ? '복사했어요' : '글 복사하기'}
+      </Button>
+      <Button asChild variant="ghost" className="h-11 w-full text-body">
         <Link href="/">사이트로 돌아가기</Link>
       </Button>
-    </>
+    </div>
   )
 }
 
