@@ -12,6 +12,38 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample church site, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every name, sermon, event, address, phone number and account on
+  screen is a sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`, `src/services/app/state`
+  reads `src/lib/sample-church`, newcomer and prayer forms stay in the visitor's browser,
+  and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-church/items.ts` and photos in
+  `public/church/`. The shape and limits of all content live in `src/lib/church/schema.ts`.
+- After the first deployment, register the live address as `SITE_URL` with `upsert_envs`
+  and publish once more if share images point to `localhost`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to copy:
+
+  > 지금은 견본으로 열려 있는 교회 홈페이지야. 데이터베이스와 사진 저장소를 연결하고,
+  > 견본 설교와 주보, 소식, 사진첩, 예배 시간과 교회 안내를 관리자로 그대로 옮겨 줘.
+  > 관리자 계정과 우리 교회 정보는 나한테 물어보고, 다 되면 실제 사이트로 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to edit the site in the
+  admin or receive newcomer and prayer requests all mean the whole `open-church` skill:
+  connect both, copy this sample with `pnpm seed:church`, prepare the admin, switch and publish.
+- Newcomer and prayer requests are sensitive personal data. Only admin APIs behind
+  `requireAdmin()` read them, deletion removes the row, and new fields need a reason and a
+  matching consent text.
+- Never add a second mock path, and never embed another church's video or quote long Bible
+  passages; write only the book, chapter and verse.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,12 +56,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-church` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-church` is one).
+- Something new on a public screen needs a field in `src/lib/church/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 <!-- /comwit:resource -->
 
 ---
@@ -64,6 +98,7 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks the sample, the copy to a temporary local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as

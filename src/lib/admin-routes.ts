@@ -1,18 +1,25 @@
 /**
  * Public admin routes.
  *
- * Generated projects replace ADMIN_BASE_PATH when admin is first built or
- * enabled. The filesystem route stays at /admin and src/proxy.ts rewrites
+ * NEXT_PUBLIC_ADMIN_BASE_PATH is the complete public path, set once by
+ * `pnpm admin:path` or chosen in the project environment. The filesystem route stays at /admin and src/proxy.ts rewrites
  * the public path to it, so app-router files never need to be renamed.
  */
-export const ADMIN_BASE_PATH: string = "/관리자";
+export const ADMIN_BASE_PATH: string =
+  process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || "/관리자";
 
 export const INTERNAL_ADMIN_BASE_PATH: string = "/admin";
 export const ADMIN_AUTH_BASE_PATH = `${ADMIN_BASE_PATH}/api/auth`;
 export const INTERNAL_ADMIN_AUTH_BASE_PATH = `${INTERNAL_ADMIN_BASE_PATH}/api/auth`;
 
 export const adminRoutes = {
+  /** 관리자 첫 화면은 설교 목록이다. */
   dashboard: ADMIN_BASE_PATH,
+  bulletins: `${ADMIN_BASE_PATH}/bulletins`,
+  news: `${ADMIN_BASE_PATH}/news`,
+  albums: `${ADMIN_BASE_PATH}/albums`,
+  church: `${ADMIN_BASE_PATH}/church`,
+  requests: `${ADMIN_BASE_PATH}/requests`,
   login: `${ADMIN_BASE_PATH}/login`,
   account: `${ADMIN_BASE_PATH}/account`,
 } as const;

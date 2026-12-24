@@ -1,19 +1,67 @@
+@import "@fontsource/gowun-batang/700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 한빛언덕교회 테마. 크림 바탕에 언덕의 초록 하나. 자세한 원칙은 디자인 시스템 → 가이드.
+   바탕과 글자색, 초록 다섯 값을 바꾸면 사이트와 관리자 전체가 바뀐다.
+   전역 요소 규칙(button, h1 등)은 @layer base 안에 둔다. */
+:root {
+  --canvas: #fbf6ea;
+  --canvas-raised: #fffdf8;
+  --canvas-overlay: #fffdf8;
+  --surface-subtle: #f3ebda;
+  --fill: #ebe1cb;
+  --fill-strong: #e0d4ba;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #22302a;
+  --ink-soft: #435048;
+  --ink-muted: #5f695f;
+  --ink-subtle: #8b9085;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #e4d9c2;
+  --line-strong: #c4b899;
+
+  --brand: #2f6048;
+  --brand-strong: #234a37;
+  --brand-ink: #21452f;
+  --brand-surface: #e7eddc;
+
+  --display-font: "Gowun Batang", var(--font-sans);
+  /* 본문 18px. 어르신도 확대하지 않고 읽을 수 있는 크기를 기본으로 둔다. */
+  --text-scale: 1.2;
+  --radius: 12px;
+  --card-radius: 12px;
+}
+/* 헤더의 '글자 크게' 를 켠 상태 */
+:root[data-text="large"] {
+  --text-scale: 1.42;
+}
+
+@theme inline {
+  --font-serif: "Gowun Batang", var(--font-sans);
+}
+
+@layer components {
+  /* 주보처럼 이름과 시간을 점선으로 잇는다. 예배 시간과 예배 순서가 함께 쓴다. */
+  .leader {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    height: 0.55em;
+    align-self: center;
+    background-image: radial-gradient(circle, var(--line-strong) 1.1px, transparent 1.3px);
+    background-size: 7px 100%;
+    background-position: 0 50%;
+    background-repeat: repeat-x;
+  }
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.

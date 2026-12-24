@@ -1,51 +1,11 @@
-'use client'
-
-/** Comwit symbol: two silhouettes and a blue gradient, with no background. */
-
-import { useId } from 'react'
-
-type BrandMarkProps = {
-  size?: number
-  className?: string
-}
-
-export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  const inner = Math.round(size * 0.72)
-  const gid = useId()
-  const frontId = `${gid}-front`
-  const backId = `${gid}-back`
+/** 언덕 위에 불 켜진 작은 집. 색은 글자색을 따른다. */
+export function BrandMark({ size = 40, className }: { size?: number; className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex items-center justify-center ${className ?? ''}`}
-      style={{
-        width: size,
-        height: size,
-      }}
-    >
-      <svg viewBox="0 0 24 24" width={inner} height={inner} fill="none">
-        <defs>
-          <linearGradient id={frontId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7EA3F5" />
-            <stop offset="100%" stopColor="#4A6DD8" />
-          </linearGradient>
-          <linearGradient id={backId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4C6CC4" />
-            <stop offset="100%" stopColor="#2E4A9C" />
-          </linearGradient>
-        </defs>
-
-        {/* Rear figure (left). */}
-        <circle cx="9" cy="7.5" r="2.8" fill={`url(#${backId})`} />
-        <path d="M4 20 C4 14.5 6 12.5 9 12.5 C12 12.5 14 14.5 14 20 Z" fill={`url(#${backId})`} />
-
-        {/* Front figure (right). */}
-        <circle cx="15" cy="7.5" r="2.8" fill={`url(#${frontId})`} />
-        <path
-          d="M10 20 C10 14.5 12 12.5 15 12.5 C18 12.5 20 14.5 20 20 Z"
-          fill={`url(#${frontId})`}
-        />
-      </svg>
-    </span>
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" className={className}>
+      <path fill="currentColor" d="M1 36C6.500 26 13 22.500 20 22.500S33.500 26 39 36Z" />
+      <path fill="currentColor" d="M12 25V14.500L20 7.500L28 14.500V25Z" />
+      <path fill="currentColor" d="M19.250 2H20.750V4.200H22.600V5.600H20.750V9H19.250V5.600H17.400V4.200H19.250Z" />
+      <path fill="var(--brand-foreground, #fff)" d="M17.200 25V18.800A2.800 2.800 0 0 1 22.800 18.800V25Z" />
+    </svg>
   )
 }
