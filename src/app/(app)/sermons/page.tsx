@@ -6,7 +6,7 @@ import Sermons from "@/services/app/page/sermons"
 
 export const metadata: Metadata = buildMetadata({
   title: "설교",
-  description: "지난 주일과 수요예배 말씀을 다시 들어 보세요.",
+  description: "주일예배와 수요예배, 특별예배의 설교 본문과 요약입니다.",
   path: "/sermons",
 })
 

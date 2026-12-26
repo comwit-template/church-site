@@ -41,7 +41,7 @@ export default function Sermons() {
               type="search"
               value={church.arg.search}
               onChange={(event) => church.actions.findSermons({ search: event.target.value })}
-              placeholder="제목이나 성경으로 찾기"
+              placeholder="제목, 성경, 설교자로 찾기"
               className="h-14 bg-card pl-12 text-body"
             />
           </label>

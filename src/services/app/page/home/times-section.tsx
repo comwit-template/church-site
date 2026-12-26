@@ -12,7 +12,7 @@ export function TimesSection({ services, notice }: { services: ServiceTime[]; no
   return (
     <section className={cn(container, 'grid gap-5 pt-5 pb-20 sm:pb-28 lg:grid-cols-[13rem_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:pt-3')}>
       <h2 className={sectionTitle}>이번 주 예배</h2>
-      <ServiceTimes services={services} className="lg:row-span-2 lg:gap-x-12" />
+      <ServiceTimes linkVisit services={services} className="lg:row-span-2 lg:gap-x-12" />
       {notice ? (
         <Link
           href={`/news/${notice.id}`}

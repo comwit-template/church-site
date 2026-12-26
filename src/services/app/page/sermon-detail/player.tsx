@@ -32,7 +32,7 @@ export function SermonPlayer({ sermon }: { sermon: Sermon }) {
   return (
     <div className="overflow-hidden rounded-card">
       {cover}
-      <p className="bg-primary-surface px-5 py-4 text-body font-medium text-primary-ink sm:px-7">내 유튜브 주소를 넣으면 여기서 재생돼요.</p>
+      <p className="bg-primary-surface px-5 py-4 text-body font-medium text-primary-ink sm:px-7">이 설교는 영상이 없습니다.</p>
     </div>
   )
 }

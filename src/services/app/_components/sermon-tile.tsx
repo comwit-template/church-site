@@ -24,7 +24,7 @@ export function SermonTile({ sermon, sizes }: { sermon: Sermon; sizes: string })
     <Link href={`/sermons/${sermon.id}`} className={cn('group block rounded-card', focusRing)}>
       <span className="relative block overflow-hidden rounded-card">
         <Photo image={sermon.image} alt="" sizes={sizes} className="aspect-video w-full" />
-        <PlayMark className="absolute bottom-3 left-3 size-12" />
+        {sermon.youtubeUrl ? <PlayMark className="absolute bottom-3 left-3 size-12" /> : null}
       </span>
       <span className="mt-4 block font-serif text-title-lg font-bold text-balance group-hover:text-primary">{sermon.title}</span>
       <span className="mt-1 block text-label leading-relaxed text-soft-foreground">

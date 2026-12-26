@@ -25,7 +25,7 @@ function TextInput({ label, value, onChange, multiline, placeholder, helperText 
 
 /** 어느 칸이 잘못됐는지 사람이 읽는 자리 이름으로 알려 준다. */
 const PLACES: Record<string, string> = {
-  name: '교회 이름', welcome: '첫 화면', services: '예배 시간', worship: '예배 순서', visit: '처음 오신 분', pastor: '담임목사',
+  name: '교회 이름', welcome: '첫 화면', services: '예배 시간', worship: '예배 순서', visit: '첫 방문 안내', pastor: '담임목사',
   departments: '다음세대', location: '오시는 길', offering: '헌금', contact: '연락처',
 }
 
@@ -72,6 +72,22 @@ export function ChurchForm({ initial, saving, onSave }: { initial: Church; savin
                 <TimePicker value={service.time} onChange={(time) => change({ time })} className="h-11 bg-card" />
               </TextField>
               <PickChips label="묶음" options={SERVICE_GROUPS} value={service.group} onChange={(group) => change({ group, days: group === '주일' ? [0] : service.days })} />
+              <Chip
+                variant="outline"
+                selected={Boolean(service.visitArrival)}
+                className="h-11 self-end"
+                onClick={() => set('services', church.services.map((row) => ({
+                  ...row,
+                  visitArrival: row === service && !row.visitArrival ? row.time : undefined,
+                })))}
+              >
+                첫 방문 추천 예배
+              </Chip>
+              {service.visitArrival ? (
+                <TextField label="권장 도착 시간">
+                  <TimePicker stepMinutes={5} value={service.visitArrival} onChange={(visitArrival) => change({ visitArrival })} className="h-11 bg-card" />
+                </TextField>
+              ) : null}
               {service.group === '주중' ? (
                 <div role="group" aria-label="요일" className="flex flex-wrap gap-1.5 sm:col-span-2">
                   {DAYS.map((day, index) => {
@@ -102,7 +118,7 @@ export function ChurchForm({ initial, saving, onSave }: { initial: Church; savin
         </RowsEditor>
       </AdminSection>
 
-      <AdminSection title="처음 오신 분">
+      <AdminSection title="첫 방문 안내">
         <ImageField label="사진" image={church.visit.image} onChange={(image) => image && set('visit', { image })} />
         <RowsEditor rows={church.visit.firstDay} noun="처음 오시는 날 안내" blank={() => ({ title: '', text: '' })} onChange={(firstDay) => set('visit', { firstDay })}>
           {(row, change) => (
@@ -122,8 +138,8 @@ export function ChurchForm({ initial, saving, onSave }: { initial: Church; savin
         </RowsEditor>
       </AdminSection>
 
-      <AdminSection title="담임목사">
-        <ImageField label="사진" image={church.pastor.image} onChange={(image) => image && set('pastor', { image })} />
+      <AdminSection title="담임목사" description="이름과 인사말을 모두 적으면 첫 방문 안내에 소개가 나옵니다. 사진은 선택입니다.">
+        <ImageField label="사진" image={church.pastor.image} removable onChange={(image) => set('pastor', { image })} />
         <TextInput label="이름" value={church.pastor.name} onChange={(name) => set('pastor', { name })} />
         <TextInput label="인사말" multiline value={church.pastor.message} onChange={(message) => set('pastor', { message })} />
       </AdminSection>

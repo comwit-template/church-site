@@ -51,24 +51,27 @@ export function Consent({ checked, onChange, title, children, error }: { checked
   )
 }
 
+export function RequestNotice() {
+  return sampleSite ? (
+    <p className="mt-4 text-body text-pretty text-primary-ink">
+      교회로 전송하지 않고 이 브라우저에만 저장합니다. 실제 개인정보는 입력하지 마세요.
+    </p>
+  ) : null
+}
+
 export function SendButton({ sending, error, children }: { sending: boolean; error: string | null; children: React.ReactNode }) {
   return (
     <div>
-      {sampleSite ? (
-        <p className="mb-4 rounded-control bg-primary-surface px-5 py-4 text-body text-primary-ink">
-          견본이라 교회에 접수되지 않아요. 적은 내용은 이 브라우저에만 남아요.
-        </p>
-      ) : null}
       {error ? <p role="alert" className="mb-4 text-body font-medium text-destructive">{error}</p> : null}
       <Button type="submit" disabled={sending} className={cn(bigButton, 'w-full sm:w-auto sm:min-w-56')}>
-        {sending ? '보내는 중…' : children}
+        {sampleSite ? '이 브라우저에만 저장' : sending ? '보내는 중…' : children}
       </Button>
     </div>
   )
 }
 
 /** 보낸 뒤 화면. 견본에서는 접수되지 않았다고 분명히 말한다. */
-export function Sent({ title, onAgain }: { title: string; onAgain(): void }) {
+export function Sent({ title, description, onAgain }: { title: string; description: string; onAgain(): void }) {
   // 긴 양식의 맨 아래에서 보내므로 결과가 보이는 맨 위로 올린다.
   useEffect(() => scrollTo(0, 0), [])
   return (
@@ -76,13 +79,13 @@ export function Sent({ title, onAgain }: { title: string; onAgain(): void }) {
       <span className="grid size-20 place-items-center rounded-full bg-primary text-primary-foreground">
         <CheckIcon className="size-10" />
       </span>
-      <h1 className={cn(sectionTitle, 'mt-8')}>{sampleSite ? '여기까지 견본이에요' : title}</h1>
+      <h1 className={cn(sectionTitle, 'mt-8')}>{sampleSite ? '교회에 보내지 않았습니다' : title}</h1>
       <p className="mt-4 max-w-md text-title-lg font-normal text-pretty text-soft-foreground">
-        {sampleSite ? '교회에 접수되지 않았고, 적은 내용은 이 브라우저에만 남아 있어요.' : '담당자가 확인하고 연락드릴게요.'}
+        {sampleSite ? '입력한 내용은 이 브라우저에만 저장합니다. 브라우저에서 저장을 차단한 경우에는 남지 않습니다.' : description}
       </p>
       <div className="mt-9 flex flex-wrap justify-center gap-3">
         <Button asChild className={bigButton}>
-          <Link href="/" onClick={onAgain}>홈으로</Link>
+          <Link href="/" onClick={onAgain}>{sampleSite ? '지우고 홈으로' : '홈으로'}</Link>
         </Button>
         <Button type="button" variant="outline" className={cn(bigButton, 'bg-card')} onClick={onAgain}>
           {sampleSite ? '지우고 다시 쓰기' : '하나 더 보내기'}

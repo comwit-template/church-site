@@ -12,7 +12,7 @@ export function NewsSection({ bulletin, news }: { bulletin: Bulletin | null; new
     <section className={cn(container, 'grid gap-16 py-20 sm:py-28 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-24')}>
       {bulletin ? (
         <div>
-          <h2 className={sectionTitle}>이번 주 주보</h2>
+          <h2 className={sectionTitle}>최근 주보</h2>
           <Link href={`/bulletins/${bulletin.id}`} className={cn('mt-8 block max-w-[20rem] rounded-sm', focusRing)}>
             <BulletinPaper bulletin={bulletin} sizes="320px" />
             <span className="mt-5 block text-body font-semibold">{bulletin.dateLabel}</span>

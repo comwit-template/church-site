@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Church } from '@/lib/church'
 import { BrandMark } from '@/lib/components/brand-mark'
-import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container, textLink } from '@/services/app/_components'
 
@@ -32,11 +31,6 @@ export function Footer({ church }: { church: Church }) {
           <Link href="/prayer" className={textLink}>기도 요청</Link>
           <Link href="/worship#offering" className={textLink}>헌금 안내</Link>
         </nav>
-        {sampleSite ? (
-          <p className="text-label text-muted-foreground md:col-span-2">
-            견본 사이트예요. 이름과 연락처, 행사는 가상이고 사진은 AI로 만들었어요.
-          </p>
-        ) : null}
       </div>
     </footer>
   )

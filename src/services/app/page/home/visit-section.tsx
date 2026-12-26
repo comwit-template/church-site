@@ -19,10 +19,10 @@ export function VisitSection({ image }: { image: ImageAsset }) {
               <br />
               문 앞에서 맞아 드려요
             </h2>
-            <p className="mt-5 text-title-lg font-normal text-pretty">자리와 예배실까지 함께 가 드릴게요.</p>
+            <p className="mt-5 text-title-lg font-normal text-pretty">새가족 등록 없이도 예배에 참석하실 수 있습니다.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="secondary" className={cn(bigButton, 'bg-card text-primary hover:bg-secondary')}>
-                <Link href="/welcome">처음 오신 분 안내</Link>
+                <Link href="/welcome">첫 방문 안내</Link>
               </Button>
               <Button asChild variant="outline" className={cn(bigButton, 'border-primary-foreground/50 bg-transparent hover:bg-primary-strong hover:text-primary-foreground')}>
                 <Link href="/welcome/register">새가족 등록</Link>

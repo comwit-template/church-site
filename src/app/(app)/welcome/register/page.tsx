@@ -4,7 +4,7 @@ import Register from "@/services/app/page/register"
 
 export const metadata: Metadata = buildMetadata({
   title: "새가족 등록",
-  description: "오시기 전에 알려 주시면 문 앞에서 기다릴게요.",
+  description: "새가족 안내를 원하시는 분을 위한 등록 양식입니다.",
   path: "/welcome/register",
 })
 

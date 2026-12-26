@@ -64,7 +64,7 @@ export const DAYS = ["일", "월", "화", "수", "목", "금", "토"] as const;
 export const churchSchema = z.object({
   name: text(30, "교회 이름"),
   welcome: z.object({ title: text(60, "환영 문구"), image: imageSchema, mobileImage: imageSchema }),
-  pastor: z.object({ name: text(20, "이름"), message: text(300, "인사말"), image: imageSchema }),
+  pastor: z.object({ name: optional(20), message: optional(300), image: imageSchema.nullable() }),
   services: z
     .array(
       z.object({
@@ -73,10 +73,13 @@ export const churchSchema = z.object({
         days: z.array(z.number().int().min(0).max(6)).min(1, "요일을 골라 주세요."),
         time: z.string().regex(/^\d{2}:\d{2}$/, "시간을 골라 주세요."),
         place: text(30, "장소"),
+        visitArrival: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "도착 시간을 확인해 주세요.").optional(),
       }),
     )
     .min(1)
-    .max(20),
+    .max(20)
+    .refine((rows) => rows.filter((row) => row.visitArrival).length <= 1, "처음 오시는 분께 권할 예배는 하나만 골라 주세요.")
+    .refine((rows) => rows.every((row) => !row.visitArrival || row.visitArrival <= row.time), "도착 시간은 예배 시작보다 늦을 수 없습니다."),
   worship: z.object({
     image: imageSchema,
     /** 실시간 예배를 보는 유튜브 주소. 비우면 버튼이 보이지 않는다. */
@@ -97,6 +100,7 @@ export const churchSchema = z.object({
         ages: text(30, "나이"),
         time: text(40, "모이는 시간"),
         place: text(30, "장소"),
+        visitArrival: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "도착 시간을 확인해 주세요.").optional(),
         text: text(160, "소개"),
         image: imageSchema,
       }),
@@ -129,11 +133,11 @@ const consents = {
   sensitiveConsent: z.literal(true, "민감정보 처리에 동의해 주세요."),
 };
 export const newcomerSchema = z.object({
-  name: text(30, "이름"),
+  name: z.string().trim().min(1, "이름을 입력해 주세요.").max(30, "이름은 30자까지 입력할 수 있습니다."),
   phone: z
     .string()
     .trim()
-    .regex(/^[0-9+][0-9 -]{7,18}$/, "연락 받으실 전화번호를 확인해 주세요."),
+    .regex(/^[0-9+][0-9 -]{7,18}$/, "연락받으실 전화번호를 확인해 주세요."),
   company: z.enum(COMPANY),
   message: optional(500),
   ...consents,
@@ -142,7 +146,7 @@ export const newcomerSchema = z.object({
 export const PRAYER_SCOPES = ["목회자만", "중보기도팀까지"] as const;
 export const prayerSchema = z.object({
   name: optional(30),
-  content: text(1000, "기도 제목"),
+  content: z.string().trim().min(1, "기도 제목을 입력해 주세요.").max(1000, "기도 제목은 1,000자까지 입력할 수 있습니다."),
   scope: z.enum(PRAYER_SCOPES),
   ...consents,
 });

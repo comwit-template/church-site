@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sampleFiles } from "../scripts/seed/church";
 import {
-  albumSchema, bulletinSchema, churchSchema, daysLabel, newsSchema, nextServiceIndex, sermonSchema, timeLabel, youtubeId,
+  albumSchema, bulletinSchema, churchSchema, daysLabel, firstVisit, newsSchema, nextServiceIndex, sermonSchema, timeLabel, youtubeId,
 } from "@/lib/church";
 import { sampleData, sampleRequest } from "@/lib/sample-church";
 import { SETUP_PROMPT } from "@/lib/setup-prompt";
@@ -40,6 +40,17 @@ describe("견본", () => {
 });
 
 describe("표시", () => {
+  it("추천 예배 시간과 도착 시간을 한 곳에서 읽고, 늦은 도착이나 중복 선택은 막는다", () => {
+    const church = sampleData.church;
+    const service = { ...church.services[0], time: "11:00", visitArrival: "10:50" };
+    expect(firstVisit([service])).toMatchObject({ worship: service.name + " 오전 11시", arrival: "오전 10시 50분" });
+    expect(firstVisit([])).toBeNull();
+    expect(churchSchema.safeParse({ ...church, services: [service, service] }).success).toBe(false);
+    expect(churchSchema.safeParse({ ...church, services: [{ ...service, time: "10:00" }] }).success).toBe(false);
+  });
+  it("목회자 소개와 사진을 비워도 이관할 수 있다", () => {
+    expect(churchSchema.safeParse({ ...sampleData.church, pastor: { name: "", message: "", image: null } }).success).toBe(true);
+  });
   it("요일과 시간을 읽기 좋게 쓴다", () => {
     expect([timeLabel("09:00"), timeLabel("12:30"), timeLabel("19:30"), timeLabel("00:05")]).toEqual(["오전 9:00", "오후 12:30", "오후 7:30", "오전 12:05"]);
     expect([daysLabel([3]), daysLabel([1, 2, 3, 4, 5]), daysLabel([5, 2])]).toEqual(["수요일", "월–금", "화·금"]);

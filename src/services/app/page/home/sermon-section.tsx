@@ -14,7 +14,7 @@ export function SermonSection({ sermons }: { sermons: Sermon[] }) {
     <section className="bg-secondary py-20 sm:py-28">
       <div className={container}>
         <div className="flex items-end justify-between gap-4">
-          <h2 className={sectionTitle}>말씀 다시 듣기</h2>
+          <h2 className={sectionTitle}>최근 설교</h2>
           <Link href="/sermons" className={textLink}>
             설교 모두 보기 <ChevronRightIcon className="size-5" />
           </Link>
@@ -23,7 +23,7 @@ export function SermonSection({ sermons }: { sermons: Sermon[] }) {
           <Link href={`/sermons/${latest.id}`} className={cn('group block rounded-card', focusRing)}>
             <span className="relative block overflow-hidden rounded-card">
               <Photo image={latest.image} alt="" sizes="(max-width: 1024px) 100vw, 720px" className="aspect-video w-full" />
-              <PlayMark className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 sm:size-16" />
+              {latest.youtubeUrl ? <PlayMark className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 sm:size-16" /> : null}
             </span>
             <span className="mt-5 block font-serif text-[1.625rem] leading-snug font-bold text-balance group-hover:text-primary sm:text-[2rem]">
               {latest.title}

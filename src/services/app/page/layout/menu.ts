@@ -1,5 +1,5 @@
 export const menu = [
-  { href: '/welcome', label: '처음 오신 분' },
+  { href: '/welcome', label: '첫 방문 안내' },
   { href: '/worship', label: '예배 안내' },
   { href: '/sermons', label: '설교' },
   { href: '/bulletins', label: '주보' },

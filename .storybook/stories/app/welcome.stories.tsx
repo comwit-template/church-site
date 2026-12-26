@@ -3,7 +3,7 @@ import Welcome from '../../../src/services/app/page/welcome'
 
 const meta = {
   id: 'app-welcome',
-  title: '사용자/처음 오신 분',
+  title: '사용자/첫 방문 안내',
   component: Welcome,
   parameters: { nextjs: { navigation: { pathname: '/welcome' } } },
 } satisfies Meta<typeof Welcome>

@@ -7,7 +7,7 @@ import { TextField } from '@/lib/components/ui/text-field'
 import { Textarea } from '@/lib/components/ui/textarea'
 import { fieldErrors } from '@/lib/form-errors'
 import { cn } from '@/lib/utils'
-import { Choices, Consent, PageTitle, SendButton, Sent, bigInput, bigTextarea, container } from '@/services/app/_components'
+import { Choices, Consent, PageTitle, RequestNotice, SendButton, Sent, bigInput, bigTextarea, container } from '@/services/app/_components'
 import { useRequest } from '@/services/app/state/request'
 
 const empty = { name: '', phone: '', company: COMPANY[0] as NewcomerInput['company'], message: '', privacyConsent: false, sensitiveConsent: false }
@@ -31,7 +31,8 @@ export default function Register() {
   if (request.sent === 'newcomer')
     return (
       <Sent
-        title="잘 받았어요. 반가워요"
+        title="새가족 등록을 접수했습니다"
+        description="담당자가 확인한 뒤 연락드리겠습니다."
         onAgain={() => {
           setForm(empty)
           request.actions.reset()
@@ -40,7 +41,9 @@ export default function Register() {
     )
   return (
     <>
-      <PageTitle title="새가족 등록" className="max-w-[760px]" />
+      <PageTitle title="새가족 등록" className="max-w-[760px]">
+        <RequestNotice />
+      </PageTitle>
       <form onSubmit={submit} noValidate className={cn(container, 'max-w-[760px] space-y-8 pb-24')}>
         <TextField label="이름" required error={errors.name}>
           <Input value={form.name} onChange={(event) => set({ name: event.target.value })} autoComplete="name" className={bigInput} />
@@ -53,11 +56,11 @@ export default function Register() {
           <Textarea value={form.message} onChange={(event) => set({ message: event.target.value })} className={bigTextarea} />
         </TextField>
         <div className="divide-y divide-border border-y border-border">
-          <Consent title="개인정보 수집·이용에 동의해요 (필수)" checked={form.privacyConsent} onChange={(privacyConsent) => set({ privacyConsent })} error={errors.privacyConsent}>
-            이름, 전화번호, 함께 오는 사람, 남긴 말을 새가족 안내 연락에만 쓰고 1년 뒤 지워요. 동의하지 않으셔도 예배에는 오실 수 있어요.
+          <Consent title="개인정보 수집·이용에 동의합니다 (필수)" checked={form.privacyConsent} onChange={(privacyConsent) => set({ privacyConsent })} error={errors.privacyConsent}>
+            이름, 전화번호, 동행인 정보와 남긴 말씀은 새가족 안내 연락에만 사용하고 1년 뒤 삭제합니다. 동의하지 않으셔도 예배에 참석하실 수 있습니다.
           </Consent>
-          <Consent title="민감정보 처리에 동의해요 (필수)" checked={form.sensitiveConsent} onChange={(sensitiveConsent) => set({ sensitiveConsent })} error={errors.sensitiveConsent}>
-            교회에 등록하면 종교가 드러나요. 새가족 담당자만 보고 다른 곳에 알리지 않아요.
+          <Consent title="민감정보 처리에 동의합니다 (필수)" checked={form.sensitiveConsent} onChange={(sensitiveConsent) => set({ sensitiveConsent })} error={errors.sensitiveConsent}>
+            등록 내용에는 종교에 관한 정보가 포함됩니다. 새가족 담당자만 확인하며 외부에 공개하지 않습니다.
           </Consent>
         </div>
         <SendButton sending={request.sending} error={request.error}>등록하기</SendButton>

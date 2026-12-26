@@ -5,7 +5,7 @@ import { PageBones } from "@/services/app/_components"
 import Welcome from "@/services/app/page/welcome"
 
 export const metadata: Metadata = buildMetadata({
-  title: "처음 오신 분",
+  title: "첫 방문 안내",
   description: "예배 순서와 주차, 아이와 함께 오는 방법을 미리 알려 드려요.",
   path: "/welcome",
 })

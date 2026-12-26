@@ -18,6 +18,15 @@ export function timeLabel(time: string): string {
   return `${hour < 12 ? "오전" : "오후"} ${hour % 12 || 12}:${String(minute).padStart(2, "0")}`;
 }
 
+/** 첫 방문 안내는 예배 시간표를 그대로 참조한다. */
+export function firstVisit(services: ServiceTime[]) {
+  const service = services.find((row) => row.visitArrival);
+  if (!service?.visitArrival) return null;
+  const clock = (time: string) => timeLabel(time).replace(/:00$/, "시").replace(/:(\d+)$/, "시 $1분");
+  const day = service.group === "주일" ? "" : daysLabel(service.days) + " ";
+  return { service, worship: day + service.name + " " + clock(service.time), arrival: clock(service.visitArrival) };
+}
+
 /** 요일 묶음. 월~금이면 '월–금', 하루면 '수요일'. */
 export function daysLabel(days: number[]): string {
   const sorted = [...days].sort((a, b) => a - b);
@@ -49,7 +58,7 @@ export function churchImages(church: Church) {
   return [
     church.welcome.image,
     church.welcome.mobileImage,
-    church.pastor.image,
+    ...(church.pastor.image ? [church.pastor.image] : []),
     church.worship.image,
     church.visit.image,
     church.location.map,
