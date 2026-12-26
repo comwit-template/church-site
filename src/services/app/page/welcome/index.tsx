@@ -4,6 +4,7 @@ import { firstVisit } from '@/lib/church'
 import Link from 'next/link'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/lib/components/ui/accordion'
 import { Button } from '@/lib/components/ui/button'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { LeaderRow, PageTitle, Photo, ServiceTimes, bigButton, container, sectionTitle } from '@/services/app/_components'
 import { useChurch } from '@/services/app/state/church'
@@ -13,6 +14,9 @@ export default function Welcome() {
   const info = church.info.data
   if (!info) return null
   const visit = firstVisit(info.services)
+  const { pastor } = info
+  const showPortrait = sampleSite || !!pastor.image
+  const portraitClass = 'aspect-[4/5] w-full rounded-card'
   const rows = visit ? [
     { title: '추천 예배', text: `${visit.worship} · ${visit.service.place}` },
     { title: '도착 시간', text: `${visit.arrival}까지` },
@@ -66,13 +70,19 @@ export default function Welcome() {
         </div>
       </section>
 
-      {info.pastor.name && info.pastor.message ? (
+      {sampleSite || (pastor.name && pastor.message) ? (
         <section className="bg-secondary py-16 sm:py-24">
-          <div className={cn(container, 'grid items-center gap-10 md:gap-16', info.pastor.image && 'md:grid-cols-[minmax(0,20rem)_1fr]')}>
-            {info.pastor.image ? <Photo image={info.pastor.image} alt={info.pastor.name} sizes="(max-width: 768px) 100vw, 320px" className="aspect-[4/5] w-full rounded-card object-top" /> : null}
+          <div className={cn(container, 'grid items-center gap-10 md:gap-16', showPortrait && 'md:grid-cols-[minmax(0,20rem)_1fr]')}>
+            {pastor.image ? (
+              <Photo image={pastor.image} alt={pastor.name || '담임목사'} sizes="(max-width: 768px) 100vw, 320px" className={cn(portraitClass, 'h-auto object-top')} />
+            ) : sampleSite ? (
+              <div aria-hidden="true" className={cn(portraitClass, 'border border-foreground/15 bg-background/50 bg-[linear-gradient(to_top_right,transparent_calc(50%-0.5px),var(--border)_50%,transparent_calc(50%+0.5px))]')} />
+            ) : null}
             <div>
-              <blockquote className="font-serif text-[1.625rem] leading-relaxed font-bold text-pretty sm:text-[2.125rem]">{info.pastor.message}</blockquote>
-              <p className="mt-6 text-body font-semibold">{info.pastor.name}</p>
+              <div className="font-serif text-[1.625rem] leading-relaxed font-bold text-pretty sm:text-[2.125rem]">
+                {pastor.message ? <blockquote>{pastor.message}</blockquote> : <p className="whitespace-pre-line">{info.welcome.title}</p>}
+              </div>
+              <p className="mt-6 text-body font-semibold">{pastor.name || '담임목사'}</p>
             </div>
           </div>
         </section>
