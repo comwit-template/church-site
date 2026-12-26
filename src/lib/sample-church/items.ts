@@ -13,6 +13,8 @@ const asset = (name: string, width: number, height: number): ImageAsset => ({
 });
 const wide = (name: string) => asset(name, 1536, 1024);
 const tall = (name: string) => asset(name, 1024, 1536);
+/** 설교 영상의 한 장면(16:9) */
+const frame = (name: string) => asset(name, 1600, 900);
 
 const NAME = "한빛언덕교회";
 export const church: Church = {
@@ -105,15 +107,15 @@ type Item<T> = T & { id: string };
 const PASTOR = "이온유 목사";
 const EVANGELIST = "박다온 전도사";
 export const sermons: Item<SermonInput>[] = [
-  { id: "sermon-1220", preachedOn: "2026-12-20", service: "주일예배", title: "기다림 끝에 켜진 등불", scripture: "이사야 9:2", preacher: PASTOR, image: wide("lamp"), youtubeUrl: "", summary: "어두운 길을 걸어 본 사람은 작은 빛도 크게 봅니다. 오래 기다린 사람들에게 먼저 켜진 등불을 이야기합니다." },
-  { id: "sermon-1216", preachedOn: "2026-12-16", service: "수요예배", title: "한 걸음 앞의 빛", scripture: "시편 119:105", preacher: EVANGELIST, image: wide("hills"), youtubeUrl: "", summary: "먼 길을 다 비추지 않아도 됩니다. 오늘 디딜 한 걸음이면 충분합니다." },
-  { id: "sermon-1213", preachedOn: "2026-12-13", service: "주일예배", title: "가지는 애쓰지 않아도", scripture: "요한복음 15:1-8", preacher: PASTOR, image: wide("vine"), youtubeUrl: "", summary: "열매는 가지가 힘을 준다고 맺히지 않습니다. 붙어 있는 것과 애쓰는 것이 어떻게 다른지 살펴봅니다." },
-  { id: "sermon-1209", preachedOn: "2026-12-09", service: "수요예배", title: "함께 나눈 빵 한 조각", scripture: "누가복음 24:28-35", preacher: EVANGELIST, image: wide("bread"), youtubeUrl: "", summary: "낯선 이와 한 식탁에 앉은 저녁, 그제야 눈이 밝아진 두 사람을 만납니다." },
-  { id: "sermon-1206", preachedOn: "2026-12-06", service: "주일예배", title: "목마른 사람에게", scripture: "요한복음 4:1-15", preacher: PASTOR, image: wide("water"), youtubeUrl: "", summary: "한낮의 우물가에서 시작된 대화를 따라갑니다. 내 목마름의 이름을 솔직하게 불러 봅니다." },
-  { id: "sermon-1129", preachedOn: "2026-11-29", service: "주일예배", title: "작은 씨앗의 시간", scripture: "마가복음 4:26-32", preacher: PASTOR, image: wide("seed"), youtubeUrl: "", summary: "자라는 일은 대개 보이지 않는 곳에서 일어납니다. 잠든 사이에도 자라는 씨앗을 함께 읽습니다." },
-  { id: "sermon-1122", preachedOn: "2026-11-22", service: "주일예배", title: "쉬어 가는 물가", scripture: "시편 23편", preacher: PASTOR, image: wide("meadow"), youtubeUrl: "", summary: "쉬는 것도 따라가는 일의 한 부분입니다. 지친 한 주를 물가에 내려놓습니다." },
+  { id: "sermon-1220", preachedOn: "2026-12-20", service: "주일예배", title: "기다림 끝에 켜진 등불", scripture: "이사야 9:2", preacher: PASTOR, image: frame("sermon-1220"), youtubeUrl: "", summary: "어두운 길을 걸어 본 사람은 작은 빛도 크게 봅니다. 오래 기다린 사람들에게 먼저 켜진 등불을 이야기합니다." },
+  { id: "sermon-1216", preachedOn: "2026-12-16", service: "수요예배", title: "한 걸음 앞의 빛", scripture: "시편 119:105", preacher: EVANGELIST, image: frame("sermon-1216"), youtubeUrl: "", summary: "먼 길을 다 비추지 않아도 됩니다. 오늘 디딜 한 걸음이면 충분합니다." },
+  { id: "sermon-1213", preachedOn: "2026-12-13", service: "주일예배", title: "가지는 애쓰지 않아도", scripture: "요한복음 15:1-8", preacher: PASTOR, image: frame("sermon-1213"), youtubeUrl: "", summary: "열매는 가지가 힘을 준다고 맺히지 않습니다. 붙어 있는 것과 애쓰는 것이 어떻게 다른지 살펴봅니다." },
+  { id: "sermon-1209", preachedOn: "2026-12-09", service: "수요예배", title: "함께 나눈 빵 한 조각", scripture: "누가복음 24:28-35", preacher: EVANGELIST, image: frame("sermon-1209"), youtubeUrl: "", summary: "낯선 이와 한 식탁에 앉은 저녁, 그제야 눈이 밝아진 두 사람을 만납니다." },
+  { id: "sermon-1206", preachedOn: "2026-12-06", service: "주일예배", title: "목마른 사람에게", scripture: "요한복음 4:1-15", preacher: PASTOR, image: frame("sermon-1206"), youtubeUrl: "", summary: "한낮의 우물가에서 시작된 대화를 따라갑니다. 내 목마름의 이름을 솔직하게 불러 봅니다." },
+  { id: "sermon-1129", preachedOn: "2026-11-29", service: "주일예배", title: "작은 씨앗의 시간", scripture: "마가복음 4:26-32", preacher: PASTOR, image: frame("sermon-1129"), youtubeUrl: "", summary: "자라는 일은 대개 보이지 않는 곳에서 일어납니다. 잠든 사이에도 자라는 씨앗을 함께 읽습니다." },
+  { id: "sermon-1122", preachedOn: "2026-11-22", service: "주일예배", title: "쉬어 가는 물가", scripture: "시편 23편", preacher: PASTOR, image: frame("sermon-1122"), youtubeUrl: "", summary: "쉬는 것도 따라가는 일의 한 부분입니다. 지친 한 주를 물가에 내려놓습니다." },
   { id: "sermon-1115", preachedOn: "2026-11-15", service: "특별예배", title: "감사는 식탁에서 시작돼요", scripture: "데살로니가전서 5:16-18", preacher: PASTOR, image: wide("thanks"), youtubeUrl: "", summary: "추수감사주일에 온 세대가 함께 드린 예배입니다. 밥 한 그릇 앞의 감사부터 다시 배웁니다." },
-  { id: "sermon-1108", preachedOn: "2026-11-08", service: "주일예배", title: "다시 그물을 내리며", scripture: "누가복음 5:1-11", preacher: PASTOR, image: wide("boat"), youtubeUrl: "", summary: "밤새 빈손이었던 아침에 다시 배를 띄운 사람들의 이야기입니다." },
+  { id: "sermon-1108", preachedOn: "2026-11-08", service: "주일예배", title: "다시 그물을 내리며", scripture: "누가복음 5:1-11", preacher: PASTOR, image: frame("sermon-1108"), youtubeUrl: "", summary: "밤새 빈손이었던 아침에 다시 배를 띄운 사람들의 이야기입니다." },
 ];
 
 const bulletin = (month: number, day: number, title: string): Item<BulletinInput> => {

@@ -19,7 +19,7 @@ export function HeroSection({ church }: { church: Church }) {
           width={image.width}
           height={image.height}
           fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-[50%_0%] md:object-[50%_14%]"
+          className="absolute inset-0 size-full object-cover object-[50%_0%] md:object-[38%_4%]"
         />
       </picture>
       {/* 어떤 사진을 넣어도 문구가 읽히도록 하늘 쪽만 바탕색으로 밝힌다. */}
